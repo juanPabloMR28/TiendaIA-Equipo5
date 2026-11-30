@@ -10,9 +10,12 @@ from datetime import date
 import redis
 import requests  # cliente HTTP para llamar a otros microservicios
 from fastapi import FastAPI, HTTPException
+<<<<<<< HEAD
 from seguridad import requiere_servicio
 app = FastAPI(title="TiendaIA - Clientes",
               dependencies=[Depends(requiere_servicio)])
+=======
+>>>>>>> 6c1ab8541f0d9edecdfeef990a21a87cd4f37928
 from pydantic import BaseModel, Field
 from eventos import publicar
 

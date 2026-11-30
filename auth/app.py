@@ -188,4 +188,8 @@ def validar_clave(x_api_key: str | None = Header(default=None)):
                       (h,)).fetchone()
     if not fila:
         raise HTTPException(403, "API Key inválida")
+<<<<<<< HEAD
     return {"valida": True, "servicio": fila[0]}
+=======
+    return {"valida": True, "servicio": fila[0]}
+>>>>>>> 6c1ab8541f0d9edecdfeef990a21a87cd4f37928

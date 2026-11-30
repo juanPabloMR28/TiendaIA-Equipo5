@@ -3,4 +3,7 @@ bench.env
 seaweed/s3.json
 bench.env
 *.joblib
+<<<<<<< HEAD
 kubectl
+=======
+>>>>>>> 6c1ab8541f0d9edecdfeef990a21a87cd4f37928

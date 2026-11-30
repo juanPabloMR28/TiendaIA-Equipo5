@@ -161,4 +161,11 @@ networks:
     ipam:
       config:
         - subnet: 172.30.0.0/24
+<<<<<<< HEAD
           gateway: 172.30.0.13
+=======
+          gateway: 172.30.0.13
+      config:
+        - subnet: 172.30.0.0/24
+          gateway: 172.30.0.13
+>>>>>>> 6c1ab8541f0d9edecdfeef990a21a87cd4f37928

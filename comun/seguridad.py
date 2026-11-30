@@ -40,4 +40,20 @@ def requiere_servicio(request: Request, x_api_key: str | None = Header(default=N
     if request.url.path == "/health":  # el health check queda abierto (lo usa Docker)
         return None
     if not x_api_key:
+<<<<<<< HEAD
         raise HTTPException(401, "API Key requerida en x-api-key")
+=======
+        raise HTTPException(401, "API Key requerida")
+    # Si la clave no está en caché se obtiene (None, 0): "expiró hace mucho".
+    servicio, expira = _cache.get(x_api_key, (None, 0))
+    if time.time() > expira:
+        # No está en caché o ya caducó: se pregunta al Auth-Service.
+        r = sesion.get(f"{AUTH_URL}/auth/validar-clave",
+                       headers={"x-api-key": x_api_key}, timeout=TIEMPO_ESPERA)
+        if r.status_code != 200:
+            # Cualquier rechazo de Auth (401 o 403) se traduce en 403 para quien llama.
+            raise HTTPException(403, "API Key inválida")
+        servicio = r.json()["servicio"]
+        _cache[x_api_key] = (servicio, time.time() + TTL)  # válida por 60 s más
+    return servicio
+>>>>>>> 6c1ab8541f0d9edecdfeef990a21a87cd4f37928
