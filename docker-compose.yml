@@ -63,7 +63,7 @@ services:
     environment:
       API_KEY: ${API_KEY_VENTAS:-}
       REDIS_HOST: redis
-      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_HOST: amqp://ventas:${RMQ_CLAVE_VENTAS}@rabbitmq:5672/%2F
     depends_on: [redis, clientes, productos]
 
   ia:
@@ -74,7 +74,7 @@ services:
       VENTAS_URL: http://ventas:8000
       MODELO_PATH: /modelos/modelo.joblib
       REDIS_HOST: redis
-      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_HOST: amqp://ia:${RMQ_CLAVE_IA}@rabbitmq:5672/%2F
     volumes: [modelos:/modelos]
     depends_on: [ventas]
 
@@ -109,7 +109,7 @@ services:
   notificaciones:
     <<: *servicio
     build: {<<: *construir, args: {SERVICIO: notificaciones}}
-    environment: {REDIS_HOST: redis, RABBITMQ_HOST: rabbitmq}
+    environment: {REDIS_HOST: redis, RABBITMQ_HOST: "amqp://notificaciones:${RMQ_CLAVE_NOTIF}@rabbitmq:5672/%2F"}
     depends_on: {rabbitmq: {condition: service_healthy}}
 
   worker:
@@ -119,7 +119,7 @@ services:
     environment:
       MODELO_PATH: /modelos/modelo.joblib
       REDIS_HOST: redis
-      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_HOST: amqp://worker:${RMQ_CLAVE_WORKER}@rabbitmq:5672/%2F
       RETARDO_MS: "200"
     volumes: [modelos:/modelos]
     depends_on: {rabbitmq: {condition: service_healthy}}
