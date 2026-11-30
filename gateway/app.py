@@ -15,6 +15,8 @@ from fastapi import FastAPI, Request, Response
 from fastapi.concurrency import run_in_threadpool
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
+import json
+from datetime import datetime, timezone
 
 # ---------------------------------------------------------------- Configuración
 # Tabla de enrutamiento: nombre en la URL pública -> dirección interna del servicio.

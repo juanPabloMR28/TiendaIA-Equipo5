@@ -153,25 +153,14 @@ def registrar_usuario(u: UsuarioIn, _=Depends(requiere_admin)):
     return {"usuario": u.usuario, "roles": u.roles}  # nunca se devuelve la contraseña
 
 
-@app.post("/auth/servicios", status_code=201)
-def registrar_servicio(s: ServicioIn, _=Depends(requiere_admin)):
-    """Genera una API Key nueva para un microservicio (solo admin).
-
-    Devuelve la clave en claro UNA sola vez; en la base solo queda su hash SHA-256.
-    Si se registra de nuevo el mismo servicio, la clave anterior deja de servir.
-    Responde 201, 401/403 (no es admin) o 422 (nombre inválido).
-    """
-    # token_urlsafe(32): 32 bytes aleatorios, imposible de adivinar. El prefijo "tia_"
-    # ayuda a reconocer la clave si aparece por error en un log o repositorio.
-    clave = "tia_" + secrets.token_urlsafe(32)
-    # Se guarda solo el hash: si alguien roba la base de datos no obtiene claves útiles.
-    # Basta SHA-256 (sin PBKDF2) porque la clave es larga y aleatoria, no una contraseña.
-    DB.execute("INSERT OR REPLACE INTO servicios VALUES (?,?,?)",
-               (s.servicio, hashlib.sha256(clave.encode()).hexdigest(), time.time()))
+@app.delete("/auth/servicios/{servicio}", status_code=204)
+def revocar_servicio(servicio: str, _=Depends(requiere_admin)):
+    """Revoca la API Key de un servicio (solo admin). 204 si existía, 404 si no."""
+    cur = DB.execute("DELETE FROM servicios WHERE servicio=?", (servicio,))
     DB.commit()
-    return {"servicio": s.servicio, "api_key": clave,
-            "aviso": "Guárdela ahora: no se puede volver a consultar"}
-
+    if cur.rowcount == 0:
+        raise HTTPException(404, "Servicio no registrado")
+    
 
 @app.get("/auth/validar-clave")
 def validar_clave(x_api_key: str | None = Header(default=None)):
