@@ -50,7 +50,7 @@ def respaldar():
         # Huella del contenido original para verificar la integridad al restaurar
         "sha256_claro": hashlib.sha256(claro).hexdigest(),
     }
-    clave = f"ventas/{datetime.now(): %Y %m %d- %H %M %S}.json.enc"   # nombre del objeto
+    clave = f"ventas/{datetime.now():%Y%m%d-%H%M%S}.json.enc"   # nombre del objeto
     s3.put_object(Bucket=BUCKET, Key=clave, Body=json.dumps(sobre).encode())
     print(f"respaldo {clave}: {len(ventas)} ventas, {len(claro)} bytes en claro")
 

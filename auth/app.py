@@ -153,6 +153,22 @@ def registrar_usuario(u: UsuarioIn, _=Depends(requiere_admin)):
     return {"usuario": u.usuario, "roles": u.roles}  # nunca se devuelve la contraseña
 
 
+@app.post("/auth/servicios", status_code=201)
+def registrar_servicio(s: ServicioIn, _=Depends(requiere_admin)):
+    """Genera una API Key nueva para un microservicio (solo admin).
+
+    La clave se devuelve en claro UNA sola vez; en la base solo queda su hash.
+    Registrar de nuevo el mismo servicio invalida la clave anterior.
+    """
+    clave = "tia_" + secrets.token_urlsafe(32)  # el prefijo ayuda a reconocerla si se filtra
+    # SHA-256 basta: la clave es larga y aleatoria, no una contraseña.
+    DB.execute("INSERT OR REPLACE INTO servicios VALUES (?,?,?)",
+               (s.servicio, hashlib.sha256(clave.encode()).hexdigest(), time.time()))
+    DB.commit()
+    return {"servicio": s.servicio, "api_key": clave,
+            "aviso": "Guárdela ahora: no se puede volver a consultar"}
+
+
 @app.delete("/auth/servicios/{servicio}", status_code=204)
 def revocar_servicio(servicio: str, _=Depends(requiere_admin)):
     """Revoca la API Key de un servicio (solo admin). 204 si existía, 404 si no."""

@@ -27,6 +27,13 @@ sesion.headers.update({"x-api-key": os.getenv("API_KEY", "")})
 app = FastAPI(title="TiendaIA - Imágenes",
               dependencies=[Depends(requiere_servicio)])
 
+
+@app.get("/health")
+def salud():
+    """Health check: lo consulta el gateway (queda abierto en requiere_servicio)."""
+    return {"servicio": "imagenes", "status": "ok"}
+
+
 # ---------------------------------------------------------------- Subir imagen
 @app.post("/imagenes", status_code=201)
 async def subir(producto_id: int = Form(gt=0), archivo: UploadFile = File(...)):
