@@ -1,0 +1,99 @@
+=== repetición 1, inicio 12:25:52
+antes de revocar: 201
+antes de revocar: 201
+revocación: 204 (esperado 204)
++  5.1 s -> 201
++ 10.2 s -> 201
++ 15.3 s -> 201
++ 20.4 s -> 201
++ 25.5 s -> 201
++ 30.5 s -> 201
++ 35.6 s -> 201
++ 40.7 s -> 201
++ 45.8 s -> 201
++ 50.9 s -> 201
++ 56.0 s -> 201
++ 61.1 s -> 500
+
+PRIMER FALLO a los 61.1 s de revocar
+Clave nueva guardada. Ejecute:
+  docker compose --env-file .env --env-file .env.claves up -d ventas
+ Container tiendaia-equipo5-redis-1 Running 
+ Container tiendaia-equipo5-mysql-1 Running 
+ Container tiendaia-equipo5-clientes-1 Running 
+ Container tiendaia-equipo5-mongo-1 Running 
+ Container tiendaia-equipo5-productos-1 Running 
+ Container tiendaia-equipo5-ventas-1 Recreate 
+ Container tiendaia-equipo5-ventas-1 Recreated 
+ Container tiendaia-equipo5-mongo-1 Waiting 
+ Container tiendaia-equipo5-mysql-1 Waiting 
+ Container tiendaia-equipo5-mongo-1 Healthy 
+ Container tiendaia-equipo5-mysql-1 Healthy 
+ Container tiendaia-equipo5-ventas-1 Starting 
+ Container tiendaia-equipo5-ventas-1 Started 
+=== repetición 2, inicio 12:27:14
+antes de revocar: 201
+antes de revocar: 201
+revocación: 204 (esperado 204)
++  5.1 s -> 201
++ 10.2 s -> 201
++ 15.3 s -> 201
++ 20.4 s -> 201
++ 25.5 s -> 201
++ 30.5 s -> 201
++ 35.6 s -> 201
++ 40.7 s -> 201
++ 45.8 s -> 201
++ 50.9 s -> 201
++ 56.0 s -> 201
++ 61.0 s -> 500
+
+PRIMER FALLO a los 61.0 s de revocar
+Clave nueva guardada. Ejecute:
+  docker compose --env-file .env --env-file .env.claves up -d ventas
+ Container tiendaia-equipo5-mysql-1 Running 
+ Container tiendaia-equipo5-redis-1 Running 
+ Container tiendaia-equipo5-mongo-1 Running 
+ Container tiendaia-equipo5-clientes-1 Running 
+ Container tiendaia-equipo5-productos-1 Running 
+ Container tiendaia-equipo5-ventas-1 Recreate 
+ Container tiendaia-equipo5-ventas-1 Recreated 
+ Container tiendaia-equipo5-mongo-1 Waiting 
+ Container tiendaia-equipo5-mysql-1 Waiting 
+ Container tiendaia-equipo5-mysql-1 Healthy 
+ Container tiendaia-equipo5-mongo-1 Healthy 
+ Container tiendaia-equipo5-ventas-1 Starting 
+ Container tiendaia-equipo5-ventas-1 Started 
+=== repetición 3, inicio 12:28:36
+antes de revocar: 201
+antes de revocar: 201
+revocación: 204 (esperado 204)
++  5.1 s -> 201
++ 10.2 s -> 201
++ 15.3 s -> 201
++ 20.4 s -> 201
++ 25.5 s -> 201
++ 30.5 s -> 201
++ 35.6 s -> 201
++ 40.7 s -> 201
++ 45.8 s -> 201
++ 50.9 s -> 201
++ 56.0 s -> 201
++ 61.1 s -> 500
+
+PRIMER FALLO a los 61.1 s de revocar
+Clave nueva guardada. Ejecute:
+  docker compose --env-file .env --env-file .env.claves up -d ventas
+ Container tiendaia-equipo5-redis-1 Running 
+ Container tiendaia-equipo5-clientes-1 Running 
+ Container tiendaia-equipo5-productos-1 Running 
+ Container tiendaia-equipo5-mongo-1 Running 
+ Container tiendaia-equipo5-mysql-1 Running 
+ Container tiendaia-equipo5-ventas-1 Recreate 
+ Container tiendaia-equipo5-ventas-1 Recreated 
+ Container tiendaia-equipo5-mongo-1 Waiting 
+ Container tiendaia-equipo5-mysql-1 Waiting 
+ Container tiendaia-equipo5-mongo-1 Healthy 
+ Container tiendaia-equipo5-mysql-1 Healthy 
+ Container tiendaia-equipo5-ventas-1 Starting 
+ Container tiendaia-equipo5-ventas-1 Started 

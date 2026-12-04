@@ -1,0 +1,1 @@
+N=100 envío=1.6s total=23.8s rendimiento=4.2 sol/s por worker={'9e749c9afebb:1': 100, 'errores': 1}

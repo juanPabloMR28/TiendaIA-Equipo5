@@ -11,6 +11,7 @@ import pandas as pd
 import requests  # cliente HTTP para pedir las ventas al microservicio Ventas
 from fastapi import Depends, FastAPI, HTTPException, Query
 from seguridad import requiere_servicio
+from cola import router as cola_router  # Lab. 3: POST/GET /ia/solicitudes (cola RabbitMQ)
 from sklearn.compose import ColumnTransformer
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.metrics import mean_absolute_error, r2_score
@@ -27,6 +28,8 @@ COLUMNAS = ["producto_id", "mes", "precio"]  # variables de entrada (features)[c
 
 app = FastAPI(title="TiendaIA - Servicio de IA",
               dependencies=[Depends(requiere_servicio)])
+# Las dependencias de "app" (API Key, Lab. 6) también protegen las rutas del router.
+app.include_router(cola_router)
 
 def preparar (ventas: list[dict]) -> pd.DataFrame:
     """Convierte la lista de ventas (JSON) en un DataFrame y agrega la columna mes.

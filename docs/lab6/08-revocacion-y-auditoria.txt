@@ -1,0 +1,10 @@
+== registrar servicio demo (admin)
+201
+== 23 revocar como vendedor (esperado 403)
+403
+== 24 revocar como admin (esperado 204)
+204
+== 25 revocar inexistente (esperado 404)
+404
+== 5.3 admin borra el cliente 3 (esperado 204)
+204

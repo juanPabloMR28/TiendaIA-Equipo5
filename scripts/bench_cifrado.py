@@ -38,7 +38,7 @@ for mb in (1, 10, 100):
     # tamaño: cuánto crece el token Fernet respecto al original (base64 = +33 % aprox.)
     print(f"{mb:>4} | {mb / t_c:>8.0f} MB/s {mb / t_d:>7.0f} MB/s | "
           f"{mb / t_f:>4.0f} MB/s "
-          f"{len(tok) / len(datos) - 1:>+6.0 %} | {mb / t_h:>4.0f} MB/s")
+          f"{len(tok) / len(datos) - 1:>+6.0%} | {mb / t_h:>4.0f} MB/s")
 
 
 # ---------------------------------------------------------------- Integridad

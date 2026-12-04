@@ -1,0 +1,1 @@
+RECHAZADO: 403 ACCESS_REFUSED - read access to queue 'inferencias' in vhost '/' refused for user 'ventas'

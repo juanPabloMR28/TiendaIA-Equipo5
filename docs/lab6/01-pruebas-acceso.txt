@@ -1,0 +1,18 @@
+Prueba                                            Esperado     Obtenido
+login con contraseña incorrecta                        401          401 OK
+GET clientes sin token                                 401          401 OK
+GET clientes con token alterado                        401          401 OK
+GET clientes con token expirado                        401          401 OK
+GET productos sin token                                200          200 OK
+vendedor: POST productos                               403          403 OK
+vendedor: POST clientes                                201          201 OK
+vendedor: POST ventas                                  201          201 OK
+vendedor: DELETE clientes/1                            403          403 OK
+analista: POST ventas                                  403          403 OK
+analista: GET ventas                                   200          200 OK
+analista: POST ia/train                                403          403 OK
+admin: POST ia/train                                   200          200 OK
+Clientes directo sin clave                             401          401 OK
+Clientes directo con clave falsa                       403          403 OK
+svc-imagenes escribe en otro bucket           AccessDenied AccessDenied OK
+svc-imagenes crea un bucket                   AccessDenied AccessDenied OK

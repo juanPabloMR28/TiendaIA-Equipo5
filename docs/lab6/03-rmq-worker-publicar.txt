@@ -1,0 +1,1 @@
+RECHAZADO: 403 ACCESS_REFUSED - write access to exchange 'tienda.eventos' in vhost '/' refused for user 'worker'

@@ -1,0 +1,6 @@
+subir a su bucket                   PERMITIDO
+leer de su bucket                   PERMITIDO
+borrar en su bucket                 PERMITIDO
+escribir en respaldos               DENEGADO (AccessDenied)
+crear un bucket                     DENEGADO (AccessDenied)
+buckets visibles: ['tiendaia-imagenes']

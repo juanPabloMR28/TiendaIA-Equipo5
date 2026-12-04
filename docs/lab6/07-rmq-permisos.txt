@@ -1,0 +1,7 @@
+Listing permissions for vhost "/" ...
+user	configure	write	read
+guest	.*	.*	.*
+ia	^inferencias$	^amq\.default$	^$
+notificaciones	^(tienda\.eventos|notificaciones)$	^notificaciones$	^(tienda\.eventos|notificaciones)$
+ventas	^tienda\.eventos$	^tienda\.eventos$	^$
+worker	^inferencias$	^$	^inferencias$
