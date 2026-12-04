@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 """API Gateway de TiendaIA: punto único de entrada a todos los microservicios.
 
 Lab. 2: enrutamiento | Lab. 3: notificaciones | Lab. 4: imágenes
@@ -21,29 +20,11 @@ from datetime import datetime, timezone
 # ---------------------------------------------------------------- Configuración
 # Tabla de enrutamiento: nombre en la URL pública -> dirección interna del servicio.
 # Dentro de Docker Compose cada servicio se alcanza por su nombre (http://clientes:8000).
-=======
-"""API Gateway de TiendaIA: punto único de entrada (Laboratorio 2).
-Recibe todas las peticiones externas en /api/<servicio>/... y las reenvía
-(proxy inverso) al microservicio correspondiente: Clientes, Productos, Ventas o IA.
-El usuario solo conoce la dirección del gateway; los microservicios quedan ocultos
-en la red interna de Docker. También ofrece /health con el estado de cada servicio."""
-
-import os
-import requests  # cliente HTTP para reenviar las peticiones a los microservicios
-from fastapi import FastAPI, Request, Response
-from fastapi.concurrency import run_in_threadpool
-from fastapi.middleware.cors import CORSMiddleware
-
-# --- Configuración ---
-# Tabla de ruteo: prefijo de la URL -> dirección interna del microservicio.
-# En Docker Compose cada servicio se llama por su nombre (http://clientes:8000).
->>>>>>> 6c1ab8541f0d9edecdfeef990a21a87cd4f37928
 RUTAS = {
     "clientes": os.getenv("CLIENTES_URL", "http://clientes:8000"),
     "productos": os.getenv("PRODUCTOS_URL", "http://productos:8000"),
     "ventas": os.getenv("VENTAS_URL", "http://ventas:8000"),
     "ia": os.getenv("IA_URL", "http://ia:8000"),
-<<<<<<< HEAD
     "notificaciones": os.getenv("NOTIF_URL", "http://notificaciones:8000"),  # Lab. 3
     "imagenes": os.getenv("IMAGENES_URL", "http://imagenes:8000"),  # Lab. 4
     "auth": os.getenv("AUTH_URL", "http://auth:8000"),  # Lab. 6
@@ -73,29 +54,17 @@ PERMISOS = {
 }
 
 app = FastAPI(title="TiendaIA - API Gateway")
-=======
-    "notificaciones": os.getenv("NOTIF_URL", "http://notificaciones:8000"), # Lab. 3
-    "imagenes": os.getenv("IMAGENES_URL", "http://imagenes:8000"), # Lab. 4
-}
-
-app = FastAPI(title="TiendaIA API Gateway")
->>>>>>> 6c1ab8541f0d9edecdfeef990a21a87cd4f37928
 
 # CORS (Cross-Origin Resource Sharing): el navegador bloquea las peticiones de una
 # página a OTRO origen (esquema + host + puerto) salvo que el servidor lo autorice.
 # El cliente web vive en otro origen (http://localhost:5500, Render...), por eso el
 # gateway responde con las cabeceras Access-Control-Allow-*. CORS_ORIGINS es una
 # lista separada por comas; "*" permite cualquier origen (en producción, ponga
-<<<<<<< HEAD
 # solo la URL de su frontend).
-=======
-# solo la URL de su frontend)[cite: 42].
->>>>>>> 6c1ab8541f0d9edecdfeef990a21a87cd4f37928
 ORIGENES = [o.strip() for o in os.getenv("CORS_ORIGINS", "*").split(",")]
 app.add_middleware(CORSMiddleware, allow_origins=ORIGENES,
                    allow_methods=["*"], allow_headers=["*"])
 
-<<<<<<< HEAD
 # Sesión de requests: reutiliza conexiones TCP con los servicios (conexiones
 # persistentes), lo que ahorra tiempo en cada petición reenviada.
 sesion = requests.Session()
@@ -153,6 +122,18 @@ async def salud():
     return {"gateway": "ok", "servicios": estado}
 
 
+def auditar(usuario, metodo, ruta, codigo):
+    print(json.dumps({"fecha": datetime.now(timezone.utc).isoformat(), "usuario": usuario,
+                      "metodo": metodo, "ruta": ruta, "codigo": codigo}), flush=True)
+
+
+def usuario_del_token(auth):
+    try:
+        return jwt.decode(auth[7:], JWT_SECRET, algorithms=["HS256"]).get("sub")
+    except Exception:
+        return None
+
+
 @app.api_route("/api/{svc}", methods=["GET", "POST"])
 @app.api_route("/api/{svc}/{ruta:path}", methods=["GET", "POST", "PUT", "DELETE"])
 async def proxy(svc: str, req: Request, ruta: str = ""):
@@ -163,8 +144,11 @@ async def proxy(svc: str, req: Request, ruta: str = ""):
     """
     if svc not in RUTAS:
         return Response(status_code=404)
-    usuario, error = autorizar(req.method, svc, ruta, req.headers.get("authorization"))
+    auth = req.headers.get("authorization")
+    usuario, error = autorizar(req.method, svc, ruta, auth)
     if error:
+        auditar(usuario_del_token(auth) if auth else None, req.method,
+                f"{svc}/{ruta}".rstrip("/"), error.status_code)
         return error
     # Cabeceras hacia el servicio: x-api-key identifica al GATEWAY (servicio a
     # servicio) y x-usuario informa qué persona hizo la petición (para auditoría).
@@ -183,79 +167,5 @@ async def proxy(svc: str, req: Request, ruta: str = ""):
                                 params=list(req.query_params.multi_items()),
                                 data=await req.body(), headers=cabeceras,
                                 timeout=TIEMPO_ESPERA, allow_redirects=False)
+    auditar(usuario, req.method, f"{svc}/{ruta}".rstrip("/"), r.status_code)
     return Response(r.content, r.status_code, media_type=r.headers.get("content-type"))
-=======
-# Se reutiliza: conexiones persistentes (no se abre una conexión TCP nueva cada vez)
-sesion = requests.Session()
-TIEMPO_ESPERA = 60  # segundos; generoso porque entrenar el modelo tarda
-TIEMPO_SALUD = 3    # /health debe contestar rápido o se considera caído
-
-# --- Endpoints ---
-@app.get("/health")
-async def salud():
-    """Consulta /health de cada microservicio y resume su estado (200).
-    Devuelve {"gateway": "ok", "servicios": {"clientes": true, ...}}; un servicio
-    aparece en false si no responde 200 o no se pudo conectar con él."""
-    estado = {}
-    for nombre, url in RUTAS.items():
-        try:
-            # requests es bloqueante: run_in_threadpool lo ejecuta en otro hilo
-            # para que el gateway siga atendiendo otras peticiones mientras espera.
-            r = await run_in_threadpool(sesion.get, f"{url}/health",
-                                        timeout=TIEMPO_SALUD)
-            estado[nombre] = r.status_code == 200
-        except requests.RequestException:  # caído, sin red o tardó demasiado
-            estado[nombre] = False
-    return {"gateway": "ok", "servicios": estado}
-
-@app.api_route("/api/{svc}", methods=["GET", "POST"])
-@app.api_route("/api/{svc}/{ruta:path}", methods=["GET", "POST", "PUT", "DELETE"])
-async def proxy (svc: str, req: Request, ruta: str = ""):
-    """Reenvía la petición al microservicio indicado y devuelve su respuesta tal cual.
-    Ejemplo: GET /api/clientes/3 -> GET http://clientes:8000/clientes/3.
-    Se copian el método, los parámetros de consulta, el cuerpo y el content-type;
-    el código HTTP de respuesta (200, 201, 204, 404, 422...) es el del servicio.
-    Responde 404 si el servicio no está en la tabla RUTAS."""
-    if svc not in RUTAS:
-        return Response(status_code=404)  # prefijo desconocido
-    
-    destino = f"{RUTAS[svc]}/{svc}" + (f"/{ruta}" if ruta else "")
-    cuerpo = await req.body()  # bytes del cuerpo (vacío en GET)
-    
-    # requests es BLOQUEANTE: si se llamara directamente, el gateway
-    try:
-        r = await run_in_threadpool(
-            sesion.request,
-            req.method,
-            destino,
-            params=req.query_params,
-            data=cuerpo,
-            headers={
-                k: v for k, v in req.headers.items()
-                if k.lower() not in ("host", "content-length")
-            },
-            timeout=TIEMPO_ESPERA,
-        )
-    except requests.RequestException as e:
-        return Response(
-            content=str(e),
-            status_code=502,
-            media_type="text/plain",
-        )
-
-    cabeceras = {
-        k: v for k, v in r.headers.items()
-        if k.lower() not in (
-            "content-encoding",
-            "transfer-encoding",
-            "content-length",
-            "connection",
-        )
-    }
-
-    return Response(
-        content=r.content,
-        status_code=r.status_code,
-        headers=cabeceras,
-    )
->>>>>>> 6c1ab8541f0d9edecdfeef990a21a87cd4f37928

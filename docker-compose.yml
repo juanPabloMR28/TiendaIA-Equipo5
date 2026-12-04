@@ -41,7 +41,6 @@ services:
       ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
       AUTH_DB: /data/auth.db
     volumes: [auth_data:/data]
-    ports: ["127.0.0.1:8001:8000"]   
 
   clientes:
     <<: *servicio
@@ -70,7 +69,7 @@ services:
     <<: *servicio
     build: {<<: *construir, args: {SERVICIO: ia_service}}
     environment:
-      API_KEY: ${API_KEY_VENTAS:-}
+      API_KEY: ${API_KEY_IA:-}
       VENTAS_URL: http://ventas:8000
       MODELO_PATH: /modelos/modelo.joblib
       REDIS_HOST: redis
@@ -81,7 +80,7 @@ services:
   gateway:
     <<: *servicio
     build: {<<: *construir, args: {SERVICIO: gateway}}
-    ports: ["8080:8000"]
+    ports: ["127.0.0.1:8080:8000"]
     environment:
       CORS_ORIGINS: ${CORS_ORIGINS:-*}
       JWT_SECRET: ${JWT_SECRET:-}
@@ -130,7 +129,7 @@ services:
     command: >-
       server -dir=/data -volume.max=100 -master.volumeSizeLimitMB=1024
       -s3 -s3.config=/etc/seaweedfs/s3.json
-    ports: ["8333:8333"]
+    ports: ["127.0.0.1:8333:8333"]
     volumes:
       - seaweed_data:/data
       - ./seaweed/s3.json:/etc/seaweedfs/s3.json:ro
@@ -139,12 +138,12 @@ services:
     <<: *servicio
     build: {<<: *construir, args: {SERVICIO: imagenes}}
     environment:
-      API_KEY: ${API_KEY_VENTAS:-}
+      API_KEY: ${API_KEY_IMAGENES:-}
       S3_ENDPOINT: http://seaweedfs:8333
       S3_PUBLIC_ENDPOINT: http://localhost:8333
       S3_BUCKET: tiendaia-imagenes
-      S3_ACCESS_KEY: ${S3_ADMIN_KEY}
-      S3_SECRET_KEY: ${S3_ADMIN_SECRET}
+      S3_ACCESS_KEY: svc-imagenes
+      S3_SECRET_KEY: ${S3_IMAGENES_SECRET}
     depends_on: [seaweedfs, productos]
 
 volumes:
@@ -161,11 +160,4 @@ networks:
     ipam:
       config:
         - subnet: 172.30.0.0/24
-<<<<<<< HEAD
           gateway: 172.30.0.13
-=======
-          gateway: 172.30.0.13
-      config:
-        - subnet: 172.30.0.0/24
-          gateway: 172.30.0.13
->>>>>>> 6c1ab8541f0d9edecdfeef990a21a87cd4f37928

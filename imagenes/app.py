@@ -10,7 +10,8 @@ import os
 import uuid # nombres únicos: dos fotos nunca se sobrescriben entre sí
 
 import requests # cliente HTTP para llamar al microservicio Productos
-from fastapi import FastAPI, File, Form, HTTPException, UploadFile
+from fastapi import Depends, FastAPI, File, Form, HTTPException, UploadFile
+from seguridad import requiere_servicio
 
 from almacen import AlmacenS3 # adaptador S3 (subir, url, eliminar)
 
@@ -22,7 +23,9 @@ MAX_BYTES = 5 * 1024 * 1024 # 5 MB: límite para no llenar el almacenamiento
 almacen = AlmacenS3() # al arrancar se conecta a S3 y revisa el bucket
 TIEMPO_ESPERA = 5 # segundos máximos de espera a Productos
 sesion = requests.Session() # reutiliza conexiones TCP con Productos
-app = FastAPI(title="TiendaIA - Imágenes")
+sesion.headers.update({"x-api-key": os.getenv("API_KEY", "")})
+app = FastAPI(title="TiendaIA - Imágenes",
+              dependencies=[Depends(requiere_servicio)])
 
 # ---------------------------------------------------------------- Subir imagen
 @app.post("/imagenes", status_code=201)

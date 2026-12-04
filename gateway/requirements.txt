@@ -2,8 +2,4 @@
 fastapi>=0.115              # framework web: recibe /api/... y documenta en /docs
 uvicorn[standard]>=0.30     # servidor ASGI que ejecuta la aplicación FastAPI
 requests>=2.31              # cliente HTTP: reenvía cada petición al microservicio
-<<<<<<< HEAD
 pyjwt>=2.8                  # verifica la firma y la expiración del JWT ("import jwt")
-=======
-pyjwt>=2.8                  # verifica la firma y la expiración del JWT ("import jwt")
->>>>>>> 6c1ab8541f0d9edecdfeef990a21a87cd4f37928

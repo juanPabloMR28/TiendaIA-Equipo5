@@ -5,7 +5,8 @@ No llama a otros servicios: Ventas lo consulta por HTTP para obtener el precio y
 validar que el producto exista; el API Gateway le reenvía las peticiones externas.
 """
 import os
-from fastapi import FastAPI, HTTPException
+from fastapi import Depends, FastAPI, HTTPException
+from seguridad import requiere_servicio
 from pydantic import BaseModel, Field
 from pymongo import MongoClient, ReturnDocument
 # ---------------------------------------------------------------- Base de datos
@@ -20,7 +21,8 @@ db = MongoClient(os.environ["MONGO_URL"])["tienda"]
 #   (DuplicateKeyError, código E11000), así nunca hay dos productos con el mismo id.
 # Es idempotente: si el índice ya existe con las mismas opciones, no hace nada.
 db.productos.create_index("id", unique=True)
-app = FastAPI(title="TiendaIA - Productos")
+app = FastAPI(title="TiendaIA - Productos",
+              dependencies=[Depends(requiere_servicio)])
 # ---------------------------------------------------------------- Modelo de entrada
 class ProductoIn(BaseModel):
     """Datos de un producto enviados en el cuerpo JSON.

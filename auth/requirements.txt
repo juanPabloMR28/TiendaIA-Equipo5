@@ -2,8 +2,4 @@
 # hashlib, hmac, secrets y sqlite3 vienen con Python: no se instalan.
 fastapi>=0.115              # framework web: endpoints, validación con Pydantic y /docs
 uvicorn[standard]>=0.30     # servidor ASGI que ejecuta la aplicación FastAPI
-<<<<<<< HEAD
 pyjwt>=2.8                  # crea y verifica los tokens JWT (se importa como "jwt")
-=======
-pyjwt>=2.8                  # crea y verifica los tokens JWT (se importa como "jwt")
->>>>>>> 6c1ab8541f0d9edecdfeef990a21a87cd4f37928

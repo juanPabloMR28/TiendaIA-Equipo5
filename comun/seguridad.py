@@ -40,9 +40,6 @@ def requiere_servicio(request: Request, x_api_key: str | None = Header(default=N
     if request.url.path == "/health":  # el health check queda abierto (lo usa Docker)
         return None
     if not x_api_key:
-<<<<<<< HEAD
-        raise HTTPException(401, "API Key requerida en x-api-key")
-=======
         raise HTTPException(401, "API Key requerida")
     # Si la clave no está en caché se obtiene (None, 0): "expiró hace mucho".
     servicio, expira = _cache.get(x_api_key, (None, 0))
@@ -56,4 +53,3 @@ def requiere_servicio(request: Request, x_api_key: str | None = Header(default=N
         servicio = r.json()["servicio"]
         _cache[x_api_key] = (servicio, time.time() + TTL)  # válida por 60 s más
     return servicio
->>>>>>> 6c1ab8541f0d9edecdfeef990a21a87cd4f37928

@@ -1,9 +1,13 @@
+.env
+.env.claves
+secretos/
 seaweed/s3.json
+root.crt
+clientes_antes.json
+*.bak
 bench.env
-seaweed/s3.json
-bench.env
+.venv/
+__pycache__/
+*.pyc
 *.joblib
-<<<<<<< HEAD
 kubectl
-=======
->>>>>>> 6c1ab8541f0d9edecdfeef990a21a87cd4f37928

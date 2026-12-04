@@ -9,13 +9,8 @@ import os
 from datetime import date
 import redis
 import requests  # cliente HTTP para llamar a otros microservicios
-from fastapi import FastAPI, HTTPException
-<<<<<<< HEAD
+from fastapi import Depends, FastAPI, HTTPException
 from seguridad import requiere_servicio
-app = FastAPI(title="TiendaIA - Clientes",
-              dependencies=[Depends(requiere_servicio)])
-=======
->>>>>>> 6c1ab8541f0d9edecdfeef990a21a87cd4f37928
 from pydantic import BaseModel, Field
 from eventos import publicar
 
@@ -27,7 +22,8 @@ r = redis.Redis(host=os.getenv("REDIS_HOST", "redis"), decode_responses=True)
 CLIENTES_URL = os.getenv("CLIENTES_URL", "http://clientes:8000")
 PRODUCTOS_URL = os.getenv("PRODUCTOS_URL", "http://productos:8000")
 
-app = FastAPI(title="TiendaIA - Ventas")
+app = FastAPI(title="TiendaIA - Ventas",
+              dependencies=[Depends(requiere_servicio)])
 
 TIEMPO_ESPERA = 5  # segundos: nunca esperar para siempre a otro servicio
 sesion = requests.Session()  # reutiliza conexiones TCP entre peticiones (más rápido)
