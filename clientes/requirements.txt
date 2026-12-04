@@ -1,8 +1,7 @@
-# Servicio Clientes (Laboratorio 2): API REST + base de datos MySQL
-fastapi>=0.115 # framework de la API REST (incluye pydantic para validar)
-uvicorn[standard]>=0.30 # servidor ASGI que ejecuta la aplicación FastAPI
-sqlalchemy>=2.0 # crea la tabla y arma las consultas SQL desde Python
-pymysql>=1.1 # controlador que conecta SQLAlchemy con MySQL
-cryptography>=42 # la usa pymysql para la autenticación de MySQL 8requests>=2.31
-
-requests>=2.31
+# Microservicio Clientes - Laboratorio 7 (CRUD + API Key + correo cifrado)
+fastapi>=0.115 # framework web: endpoints /clientes (incluye pydantic)
+uvicorn[standard]>=0.30 # servidor ASGI que ejecuta la app FastAPI en el puerto 8000
+sqlalchemy>=2.0 # arma las consultas SQL (select, insert, update, delete)
+pymysql>=1.1 # controlador de MySQL para SQLAlchemy (mysql+pymysql://)
+cryptography>=42 # Lab. 7: AES-256-GCM y HMAC en comun/cripto.py
+requests>=2.31 # Lab. 6: comun/seguridad.py valida la API Key con Auth-Service

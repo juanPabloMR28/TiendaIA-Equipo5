@@ -47,6 +47,11 @@ services:
     build: {<<: *construir, args: {SERVICIO: clientes}}
     environment:
       DATABASE_URL: mysql+pymysql://tienda:${MYSQL_PASSWORD}@mysql:3306/tienda
+      # Lab. 7: las llaves NO van en variables (se verían con docker inspect): se
+      # montan como Docker secrets y aquí solo se indica la ruta del archivo.
+      CLAVE_DATOS_FILE: /run/secrets/clave_datos
+      CLAVE_INDICE_FILE: /run/secrets/clave_indice
+    secrets: [clave_datos, clave_indice]
     depends_on: {mysql: {condition: service_healthy}}
 
   productos:
@@ -93,8 +98,19 @@ services:
     volumes:
       - "./frontend:/usr/share/nginx/html:ro"
       - "./perimetro/nginx.conf:/etc/nginx/conf.d/default.conf:ro"
-    ports: ["8081:80"]
     depends_on: [gateway]
+
+  # Lab. 7: Caddy agrega HTTPS (TLS) delante del perímetro Nginx.
+  # Internet -> caddy (443) -> web (Nginx) -> gateway. Solo Caddy publica puertos.
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    environment: {DOMINIO: "${DOMINIO:-localhost}"}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+    depends_on: [web]
 
   rabbitmq:
     image: rabbitmq:4-management
@@ -153,6 +169,7 @@ volumes:
   modelos:
   seaweed_data:
   auth_data:
+  caddy_data:
 
 networks:
   default:
@@ -161,3 +178,9 @@ networks:
       config:
         - subnet: 172.30.0.0/24
           gateway: 172.30.0.13
+
+secrets:
+  clave_datos:
+    file: ./secretos/clave_datos.txt
+  clave_indice:
+    file: ./secretos/clave_indice.txt
