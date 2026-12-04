@@ -1,0 +1,4 @@
+13:19:37
+10101 clientes recifrados en 5.9 s
+13:20:32
+{"id":1,"nombre":"Ana Prueba","correo":"ana@ejemplo.com"}{"id":1,"nombre":"Ana Prueba","correo":"ana@ejemplo.com"}

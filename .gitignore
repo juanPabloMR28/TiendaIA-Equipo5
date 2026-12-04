@@ -11,3 +11,5 @@ __pycache__/
 *.pyc
 *.joblib
 kubectl
+clientes.sql
+.env.bak

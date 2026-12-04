@@ -1,0 +1,6 @@
+6 respaldos rotados en 2.42 s: 192 bytes recifrados de 128620 bytes en total
+
+real	0m4.135s
+user	0m0.031s
+sys	0m0.047s
+restauradas 141 ventas; integridad OK
